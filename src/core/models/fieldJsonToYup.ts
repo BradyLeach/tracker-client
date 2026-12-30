@@ -87,16 +87,15 @@ function _createBaseSchema( type: string, validation: ModelFieldValidation = {} 
             schema = _buildArraySchema( validation );
             break;
         default:
-            schema = _buildMixedSchema( validation );
+            schema = _buildMixedSchema();
     }
 
     return _applyConditionalLogic( schema, validation );
 }
 
 /**
- * Enum validation schema. `oneOf` is checked independently of nullability, so a
- * nullable enum has to name `null` as a permitted member as well — marking the
- * schema nullable alone still fails the membership test.
+ * Enum validation schema. Membership permits null; the shared required rule decides
+ * whether it is clearable.
  */
 function _buildEnumSchema( validation: ModelFieldValidation = {} ): YupSchema
 {
@@ -104,40 +103,26 @@ function _buildEnumSchema( validation: ModelFieldValidation = {} ): YupSchema
 
     if( validation.oneOf )
     {
-        const permitted = validation.nullable
-            ? [...validation.oneOf, null]
-            : validation.oneOf;
-
-        schema = schema.oneOf( permitted );
+        schema = schema.oneOf( [...validation.oneOf, null] );
     }
 
     return schema;
 }
 
 /**
- * Fallback schema for types with no dedicated branch (e.g. `jsonb`). `yup.mixed()`
- * performs no type check at all, so it accepts `null` on its own — a non-nullable
- * field gets an explicit test rejecting `null` so that stays opt-in like every
- * other type.
+ * Fallback schema for types with no dedicated branch (e.g. `jsonb`). The shared
+ * required rule decides whether it is clearable.
  */
-function _buildMixedSchema( validation: ModelFieldValidation = {} ): YupSchema
+function _buildMixedSchema(): YupSchema
 {
-    if( validation.nullable )
-    {
-        return yup.mixed();
-    }
-
-    return yup.mixed().test(
-        'non-nullable',
-        '${path} cannot be null',
-        value => value !== null
-    );
+    return yup.mixed();
 }
 
 /**
- * Applies conditional/shared rules for any schema type: nullable, required,
- * requiredOnCreate (via `.when()`), isReadOnly stripping, and default (applied
- * only on create, mirroring the backend's `_applyConditionalRules`).
+ * Applies conditional/shared rules for any schema type: required (rejects null,
+ * permits omission on update) or clearable, requiredOnCreate (via `.when()`),
+ * isReadOnly stripping, and default (applied only on create, mirroring the
+ * backend's `_applyConditionalRules`).
  *
  * @param {yup.AnySchema} schema - Base Yup schema.
  * @param {ModelFieldValidation} validation - Field validation config.
@@ -148,17 +133,19 @@ function _applyConditionalLogic(
     validation: ModelFieldValidation = {},
 ): YupSchema
 {
-    if( validation.nullable )
+    if( validation.required )
+    {
+        schema = schema.when( {
+            is: ( value: unknown ) => value !== undefined,
+            then: s => s.required(),
+        } );
+    }
+    else
     {
         schema = schema.nullable();
     }
 
-    if( validation.required )
-    {
-        schema = schema.required();
-    }
-
-    if( validation.requiredOnCreate )
+    if( validation.required || validation.requiredOnCreate )
     {
         schema = schema.when( '$isCreate', {
             is: true,

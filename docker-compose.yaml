@@ -8,6 +8,9 @@ services:
       - .:/usr/src/app
       - trkc_node_modules:/usr/src/app/node_modules
     working_dir: /usr/src/app
+    # Hard cap with no swap: a runaway build or test run is killed inside the container, never the host
+    mem_limit: 6g
+    memswap_limit: 6g
     command: npm run dev -- --host 0.0.0.0
     networks:
       - app
@@ -21,6 +24,9 @@ services:
       - .:/usr/src/app
       - trkc_node_modules:/usr/src/app/node_modules
     working_dir: /usr/src/app
+    # Hard cap with no swap: a runaway build or test run is killed inside the container, never the host
+    mem_limit: 6g
+    memswap_limit: 6g
     command: sh -c "npm run build && npm run preview"
     networks:
       - app

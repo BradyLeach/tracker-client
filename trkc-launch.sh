@@ -42,6 +42,15 @@ print_urls() {
     echo
 }
 
+# Runs a command in the running dev container, or in a throwaway one when it is down
+in_frontend() {
+    if docker compose ps -q frontend | grep -q .; then
+        docker compose exec -T frontend "$@"
+    else
+        docker compose run --rm frontend "$@"
+    fi
+}
+
 header
 echo
 
@@ -105,12 +114,12 @@ case "$COMMAND" in
     unit)
         echo "🧪 Running unit tests... 🧪"
         header
-        docker compose run --rm frontend npm run test:unit
+        in_frontend npm run test:unit
         ;;
     integration)
         echo "🧪 Running integration tests... 🧪"
         header
-        docker compose run --rm frontend npm run test:integration
+        in_frontend npm run test:integration
         ;;
     lint)
         echo "🧹 Running ESLint checks... 🧹"
@@ -126,7 +135,7 @@ case "$COMMAND" in
     typecheck)
         echo "🔎 Running TypeScript checks..."
         header
-        docker compose run --rm frontend npm run typecheck
+        in_frontend npm run typecheck
         ;;
     status)
         echo "📊 Frontend status..."

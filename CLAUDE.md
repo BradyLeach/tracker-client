@@ -7,10 +7,9 @@ If uncertain, **fail closed** and ask.
 ## ABSOLUTE RULES (VIOLATIONS = WRONG)
 
 ### 1. Third-Party Isolation
-- ❌ Never import third-party libraries in app code
-- ✅ App code uses `src/services/*` only
-- Libraries are hidden behind service interfaces
-- Swapping libraries must touch **one file only**
+- Libraries are hidden behind `src/services/*` interfaces, so swapping one touches **one file only**
+- Exempt, imported directly: the framework (`react`, `react-router-dom`, `i18next`,
+  `react-i18next`) and `yup` — none are planned to be swapped, and wrapping them costs more than it saves
 
 ### 2. Configuration
 - ❌ No scattered configuration
@@ -211,7 +210,7 @@ Claude must:
 - Enforce rules without justification
 - Reject solutions that violate structure
 - Ask when context is insufficient
-- Never introduce new patterns
+- Never invent a new pattern mid-change — a new pattern is an architectural decision, argued and approved before code is written (`/build-plan`)
 - Never “simplify” architecture
 - Never bypass layers for convenience
 

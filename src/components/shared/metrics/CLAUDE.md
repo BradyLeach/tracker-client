@@ -8,7 +8,6 @@ Partners" belongs on a dashboard, a report, and the partners list alike — defi
 
 - Metrics are injected into the `metrics` slot of `CollectionView`.
 - Never define metric layout inside a page component.
-- Never add metric strings to `pages.{domain}.*` translations.
 
 ## `direction` and `sentiment` are independent
 

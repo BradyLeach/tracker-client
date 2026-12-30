@@ -452,13 +452,19 @@ const forms =
                 excludePaths: "Excluded paths",
                 excludePathsPlaceholder: "Type a path prefix, e.g. /admin, and press Enter",
                 dailyVisits: "Daily visits",
+                adAccountId: "Ad account ID",
+                accessToken: "Access token",
                 apiKeyHelp: "Kit → Settings → Developer → API keys (v4). Stored encrypted and never shown again.",
                 apiTokenHelp: "Cloudflare → My Profile → API Tokens, with Account › Account Analytics › Read. Stored " +
                     "encrypted and never shown again.",
                 accountIdHelp: "On your Cloudflare account home page, and in the dashboard URL after dash.cloudflare.com/.",
                 siteHostHelp: "Only page views on this host count; preview deployments are left out.",
                 excludePathsHelp: "Paths that are not site traffic, such as your admin dashboard.",
-                dailyVisitsHelp: "Test connector only: the visits it reports each day."
+                dailyVisitsHelp: "Test connector only: the visits it reports each day.",
+                adAccountIdHelp: "Meta Ads Manager → the account dropdown, the number under the account name. With or " +
+                    "without act_.",
+                accessTokenHelp: "Meta Business Settings → Users → System users → Generate token, with ads_read. " +
+                    "Stored encrypted and never shown again."
             }
         },
         ingestKey:

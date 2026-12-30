@@ -13,6 +13,7 @@ const messages = {
     {
         noexist: "The {{field}} could not be found.",
         exists: "The {{field}} already exists.",
+        locked: "The {{field}} is locked and cannot be changed.",
         invalid: "{{field}} is invalid.",
         unauthorized: "You don't have permission to access this."
     },

@@ -49,7 +49,7 @@ class FormFieldFactory
     /**
      * Build field configs from a `ModelDefinition`.
      * - Maps DSL types to UI field `type`.
-     * - Sets `required` from `validation.requiredOnCreate`.
+     * - Sets `required` from `validation.required` or `validation.requiredOnCreate`.
      * - Adds `options` for enums, and `min/max` for numbers.
      *
      * @param model - Backend model definition (schema-first DSL).
@@ -63,7 +63,7 @@ class FormFieldFactory
             return {
                 name,
                 type,
-                required: !!def.validation?.requiredOnCreate,
+                required: !!( def.validation?.required || def.validation?.requiredOnCreate ),
                 ...( type === 'select' ? this.buildSelect( def ) : {} ),
                 ...( type === 'number' ? this.buildNumberProps( def ) : {} ),
             } as FormFieldConfig;

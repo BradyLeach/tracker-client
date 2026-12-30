@@ -13,6 +13,7 @@ const messages = {
     {
         noexist: "{{field}}が見つかりませんでした。",
         exists: "{{field}}は既に存在します。",
+        locked: "{{field}}はロックされているため変更できません。",
         invalid: "{{field}}が無効です。",
         unauthorized: "このリソースへのアクセス権限がありません。"
     },

@@ -6,8 +6,8 @@ index. If a playground exists, that file is the pattern — do not invent a seco
 
 ## Layer map
 
-- `ui/` — raw MUI wrappers only. No logic, no i18n. Every third-party library gets a wrapper here
-  before any shared or domain code may import it.
+- `ui/` — raw MUI wrappers only. No logic, no i18n. A UI library gets a wrapper here before any
+  shared or domain code may import it (the framework exemptions are in `../../CLAUDE.md`).
 - `shared/` — logic-bearing UI atoms (`StatusChip`, `Label`).
 - `forms/` — config-driven form layer (factory, renderers, hooks).
 - `tables/` — config-driven table layer (`TableColumnFactory`, `DataTable`, `GroupedDataTable`,

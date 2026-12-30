@@ -9,7 +9,6 @@ export type ModelScalarType =
   | string;
 
 export type ModelFieldValidation = {
-  nullable?: boolean;
   required?: boolean;
   requiredOnCreate?: boolean;
   isReadOnly?: boolean;

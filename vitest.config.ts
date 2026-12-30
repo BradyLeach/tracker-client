@@ -8,6 +8,8 @@ export default defineConfig( {
     test: {
         globals: true,
         environment: 'jsdom',
+        // Each jsdom worker holds about 1 GB; the default of one per core exhausts the host
+        maxWorkers: 3,
         setupFiles: ['./tests/setup.ts'],
         include: ['tests/**/*.{test,spec}.{js,ts,tsx}'],
         exclude: ['node_modules', 'dist', '.next', '.cache'],
